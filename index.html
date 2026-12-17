@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Student Task Manager | Muhammad Abbas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✓</span><span>StudyFlow</span></div>
+      <span class="status"><i></i> Personal workspace</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">STUDENT PRODUCTIVITY</p>
+      <h1>Make progress,<br><span>one task at a time.</span></h1>
+      <p class="sub">A simple space to organize your academic work and keep moving.</p>
+      <div class="student-card">
+        <div class="avatar">MA</div>
+        <div><strong>Muhammad Abbas</strong><small>Registration No. 23MDBCS374</small></div>
+        <span class="student-tag">STUDENT</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat"><span>Total tasks</span><strong id="total">0</strong></article>
+      <article class="stat"><span>Completed</span><strong id="completed">0</strong></article>
+      <article class="stat"><span>Remaining</span><strong id="remaining">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>My tasks</h2></div>
+        <span class="today" id="today"></span>
+      </div>
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" maxlength="100" placeholder="What do you need to get done?" required>
+        <select id="priority" aria-label="Task priority">
+          <option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option>
+        </select>
+        <button type="submit">Add task <span>＋</span></button>
+      </form>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all" type="button">All</button>
+          <button class="filter" data-filter="active" type="button">Active</button>
+          <button class="filter" data-filter="completed" type="button">Completed</button>
+        </div>
+        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty" class="empty">No tasks here yet. Add your first task above.</p>
+    </section>
+    <footer><span>StudyFlow · Student Task Manager</span><span>Built for AWS CI/CD Lab 13</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

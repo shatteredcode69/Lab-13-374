@@ -1,0 +1,35 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Preparing Student Task Manager deployment package"
+  pre_build:
+    commands:
+      - test -f index.html
+      - test -f styles.css
+      - test -f app.js
+      - test -f appspec.yml
+      - test -x scripts/restart_nginx.sh
+      - echo "Required application and deployment files are present"
+  build:
+    commands:
+      - echo "Validating JavaScript syntax when Node.js is available"
+      - |
+        if command -v node >/dev/null 2>&1; then
+          node --check app.js
+        else
+          echo "Node.js not installed in build image; static-file validation completed."
+        fi
+  post_build:
+    commands:
+      - echo "Build and validation completed"
+
+artifacts:
+  files:
+    - index.html
+    - styles.css
+    - app.js
+    - appspec.yml
+    - scripts/**/*
+  discard-paths: no
